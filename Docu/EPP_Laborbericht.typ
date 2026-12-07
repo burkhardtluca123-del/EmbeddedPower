@@ -76,11 +76,11 @@
   #text(26pt, weight: "bold", font: "Liberation Sans")[EPP Laborbericht]
   
   #v(0.5em)
-  #text(16pt, style: "italic", fill: luma(80))[Subtitle]
+  #text(16pt, style: "italic", fill: luma(80))[Low-Power-Optimierungen auf LPC804 und tinyK22]
   
   #v(1.5em)
   #rect(width: 60%, stroke: 0.5pt + luma(150), inset: 8pt, radius: 2pt)[
-    #text(12pt, weight: "bold")[Arbeitstyp: XXX]
+    #text(12pt, weight: "bold")[Arbeitstyp: Semesterleistung]
   ]
 ]
 
@@ -91,8 +91,8 @@
     columns: (auto, 1fr),
     row-gutter: 12pt,
     column-gutter: 15pt,
-    [*Supervisor:*], [Prof. Dr. [Name]],
-    [*Authors:*], [XXX],
+    [*Supervisor:*], [Prof. Erich Styger],
+    [*Authors:*], [Christoph Messerli, Luca Burkhardt, Noah Listemann],
     [*Institution:*], [HSLU Hochschule Luzern],
     [*Submission Date:*], [18/12/2026]
   )
@@ -135,6 +135,8 @@ Test for GitPushPUSHTEST
 
 == Problem Statement
 Standard computer vision algorithms like planar chessboard detection fail when applied to curved surfaces due to perspective-induced conic deformation.
+
+#include "sections/takt_vdd.typ"
 
 = Summary / Final Word
 Concluding summary of project achievements and final performance benchmarks.
