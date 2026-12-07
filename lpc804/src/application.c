@@ -12,6 +12,8 @@
 #include "SelectionSort.h"
 #include "trigger.h"
 
+#define ITERATIONS 258 // kalibriert: lpc804 @15 MHz -> ~100 ms
+
 static void blink(bool isStart) {
   /* measurement is during HIGH trigger signal */
   if (isStart) {
@@ -43,13 +45,17 @@ static void stopMarker(void) {
 }
 
 static void workerJob(void) {
-  startMarker();
+  //startMarker();
   int arr[] = {0, 23, 14, 12, 9, 100, 22, 3, 5, 77, 20, 55, 100, 20, 70};
-  for(int i=0; i<500; i++) {
+
+  Trigger_Assert(); // start of real work
+  for(int i=0; i<ITERATIONS; i++) {
     selectionSort(arr, sizeof(arr)/sizeof(arr[0]));
   }
+  Trigger_Deassert(); // end of real work
+
   McuWait_WaitOSms(500);
-  stopMarker();
+  //stopMarker();
 }
 
 #if McuLib_CONFIG_SDK_USE_FREERTOS
