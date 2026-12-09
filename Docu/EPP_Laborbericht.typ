@@ -57,6 +57,10 @@
   }
 ]
 
+
+// Codeblöcke einfärben
+#show raw.where(block: true): set text(size: 8.5pt)
+#show raw.where(block: true): set block(fill: luma(246), inset: 7pt, radius: 2pt, width: 100%)
 // =============================================================================
 // 1. TITLE PAGE
 // =============================================================================
@@ -129,14 +133,17 @@ AWASDAWDdawdawd
 // MAIN CONTENT SECTIONS
 // =============================================================================
 
-= Introduction
+= Versuchsaufbau und Messmethode
 Test for GitPushPUSHTEST
-== Background and Motivation
 
-== Problem Statement
-Standard computer vision algorithms like planar chessboard detection fail when applied to curved surfaces due to perspective-induced conic deformation.
-
+// Abschnitt mit der Taktfrequenz und Speisespannung
+// Finden der optimalen parameter
 #include "sections/takt_vdd.typ"
+
+// Optimierung des Busy-Waits
+#include "sections/busy_wait.typ"
+
+
 
 = Summary / Final Word
 Concluding summary of project achievements and final performance benchmarks.
