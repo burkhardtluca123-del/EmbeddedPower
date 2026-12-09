@@ -17,7 +17,7 @@ int main(void) {
   BOARD_InitBootClocks();
   BOARD_InitBootPeripherals();
 
-  // default (all commented): 15 Mhz
+  // default (all commented out): 15 Mhz
   //CLOCK_SetFroOscFreq(kCLOCK_FroOscOut24M);   // 12 MHz
   //CLOCK_SetFroOscFreq(kCLOCK_FroOscOut18M);   // 9 MHz
   //CLOCK_SetCoreSysClkDiv(2U);                 // 7.5 MHz

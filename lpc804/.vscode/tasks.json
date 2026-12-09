@@ -5,7 +5,7 @@
       "type": "cmake",
       "label": "CMake: build",
       "command": "build",
-      "preset": "${command:cmake.activeConfigurePresetName}",
+      "preset": "app-debug",
       "targets": [
         "all"
       ],
@@ -22,7 +22,7 @@
       "type": "cmake",
       "label": "CMake: configure",
       "command": "configure",
-      "preset": "${command:cmake.activeConfigurePresetName}",
+      "preset": "Debug",
       "problemMatcher": [
         "$gcc"
       ],

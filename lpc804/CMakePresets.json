@@ -17,7 +17,7 @@
       "environment": {
         "ARMGCC_DIR": "$env{TOOLCHAIN_PATH}",
         "SdkRootDirPath": "$env{MCUXPRESSO_SDK_PATH}",
-        "POSTPROCESS_UTILITY": "$env{USERPROFILE}/.mcuxpressotools/mcux-fixelf-14.2.3/mcux-fixelf",
+        "POSTPROCESS_UTILITY": "",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "MCUX_VENV_PATH": "$env{USERPROFILE}/.mcuxpressotools/.mcux-venv-3.12/bin",
         "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}"

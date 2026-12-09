@@ -11,6 +11,7 @@
 #include "leds.h"
 #include "SelectionSort.h"
 #include "trigger.h"
+#include "LowPower.h"
 
 #define ITERATIONS 258 // kalibriert: lpc804 @15 MHz -> ~100 ms
 
@@ -54,7 +55,7 @@ static void workerJob(void) {
   }
   Trigger_Deassert(); // end of real work
 
-  McuWait_WaitOSms(500);
+  //McuWait_WaitOSms(500);
   //stopMarker();
 }
 
@@ -62,14 +63,16 @@ static void workerJob(void) {
   static void blinky(void *pv) {
     for(;;) {
       workerJob();
-      McuWait_WaitOSms(3000); /* to make the worker job a bit more clearly visible in the recording */
+      McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
     }
   }
 #else /* bare metal */
   static void bareMetal(void) {
     for(;;) {
       workerJob();
-      McuWait_WaitOSms(3000); /* to make the worker job a bit more clearly visible in the recording */
+      
+      McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
+      //LP_EnterLowPowerMode(); //Enter the pre configured Sleep mode
     }
   }
 #endif /* McuLib_CONFIG_SDK_USE_FREERTOS */

@@ -13,12 +13,16 @@
 #define LP_MODE_POWER_DOWN        3  /* disables debug block, wake-up with WKT */
 #define LP_MODE_DEEP_POWER_DOWN   4  /* not supported yet, wake-up with pin interrupt */
 
+
+#define LP_WAIT_TIME_MS 1000U                     //3s wait time by default 
+#define LP_WAIT_TIME_US (LP_WAIT_TIME_MS * 1000U)  // Same time in us
+
 /* select low power mode: */
 #if 1
   #define LP_LOW_POWER_MODE   LP_MODE_SLEEP
 #elif 0
   #define LP_LOW_POWER_MODE   LP_MODE_DEEP_SLEEP
-#else
+#elif 0
   #define LP_LOW_POWER_MODE   LP_MODE_POWER_DOWN
 #endif
 

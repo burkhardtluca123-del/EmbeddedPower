@@ -42,7 +42,7 @@
 #define LP_SYSCON_PIN_INT_SEL                (4U)
 #define LP_SYSCON_STARTER0_MASK              (1U)
 #define LP_SYSCON_STARTER1_MASK              (1U << 15U)
-#define LP_WKT_TIMEOUT_VALUE                 ((250000U * 4U * 1U)) /* us */ /* 1000 ms */
+#define LP_WKT_TIMEOUT_VALUE                 (LP_WAIT_TIME_US) /* us */ /* 1000 ms */
 #define LP_PINT_PIN_INT0_SRC                 kSYSCON_GpioPort0Pin13ToPintsel
 
 /* user selection of different wakeup sources for modes: */
