@@ -55,7 +55,7 @@ static void workerJob(void) {
   }
   Trigger_Deassert(); // end of real work
 
-  //McuWait_WaitOSms(500);
+  //McuWait_WaitOSms(500); //What is this? Should this be part of the job???
   //stopMarker();
 }
 
@@ -71,8 +71,8 @@ static void workerJob(void) {
     for(;;) {
       workerJob();
       
-      McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
-      //LP_EnterLowPowerMode(); //Enter the pre configured Sleep mode
+      //McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
+      LP_EnterLowPowerMode(); //Enter the pre configured Sleep mode
     }
   }
 #endif /* McuLib_CONFIG_SDK_USE_FREERTOS */

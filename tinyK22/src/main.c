@@ -18,7 +18,7 @@ int main(void) {
   BOARD_InitBootPeripherals();
 
   //BOARD_BootClockHSRUN();                            // 120 MHz
-  BOARD_BootClockRUN();                              // 80 MHz
+  BOARD_BootClockRUN();                                // 80 MHz    //Most efficient task-efficient
   //BOARD_BootClockRUN(); CLOCK_SetOutDiv(1,1,3,3);    // 40 MHz
   //BOARD_BootClockRUN(); CLOCK_SetOutDiv(3,3,3,3);    // 20 MHz
   //BOARD_BootClockVLPR();                             // 4 MHz

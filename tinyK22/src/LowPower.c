@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2024-2026, Erich Styger
+ *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
@@ -10,40 +11,35 @@
 #include "clock_config.h"
 #include "fsl_smc.h"
 
-/* Tick counter for SysTick (used in LP_WAIT_MODE) */
-static volatile uint32_t msTicks = 0;
+static volatile bool lptmrFired = false;
 
-void SysTick_Handler(void) {
-  msTicks++;
-}
-
-/* LPTMR0 Interrupt Handler (used in LP_STOP_MODE) */
+/* Interrupt Service Routine for Low-Power Timer 0 */
 void LPTMR0_IRQHandler(void) {
-  LPTMR0->CSR |= LPTMR_CSR_TCF_MASK; /* Clear timer compare flag */
+  LPTMR0->CSR |= LPTMR_CSR_TCF_MASK; /* Clear compare flag */
+  lptmrFired = true;
 }
 
-static void LP_InitTimer(void) {
-  /* 1. SysTick for WAIT mode (fires every 1 ms) */
-  SysTick_Config(SystemCoreClock / 1000U);
-
-  /* 2. LPTMR0 for STOP mode (runs off 1 kHz LPO during deep sleep) */
-  SIM->SCGC5 |= SIM_SCGC5_LPTMR_MASK;                   /* Enable clock gate to LPTMR */
-  LPTMR0->CSR = 0;                                       /* Reset CSR */
-  LPTMR0->PSR = LPTMR_PSR_PBYP_MASK | LPTMR_PSR_PCS(1);  /* Bypass prescaler, clock source = 1 kHz LPO */
-  LPTMR0->CMR = LP_WAIT_TIME_MS - 1U;                    /* Set 1000 ms period */
-  LPTMR0->CSR = LPTMR_CSR_TIE_MASK | LPTMR_CSR_TEN_MASK; /* Enable interrupt & start timer */
+static void LP_StartLptmr(void) {
+  lptmrFired = false;
+  SIM->SCGC5 |= SIM_SCGC5_LPTMR_MASK;
+  LPTMR0->CSR = 0U;
+  LPTMR0->PSR = LPTMR_PSR_PBYP_MASK | LPTMR_PSR_PCS(1U); /* 1 kHz LPO clock */
+  LPTMR0->CMR = LP_WAIT_TIME_MS - 1U;
+  LPTMR0->CSR = LPTMR_CSR_TCF_MASK | LPTMR_CSR_TIE_MASK | LPTMR_CSR_TEN_MASK;
   NVIC_EnableIRQ(LPTMR0_IRQn);
 }
 
 #if LP_LOW_POWER_MODE==LP_WAIT_MODE
 void LP_EnterWaitMode(void) {
-  uint32_t start = msTicks;
-  /* Sleep in WFI until 1000 ms SysTick interrupts have occurred */
-  while ((msTicks - start) < LP_WAIT_TIME_MS) {
+  LP_StartLptmr();
+
+  while (!lptmrFired) {
     __asm volatile("dsb");
     __asm volatile("wfi");
     __asm volatile("isb");
   }
+
+  LPTMR0->CSR = 0U;
 }
 #endif
 
@@ -51,16 +47,23 @@ void LP_EnterWaitMode(void) {
 void LP_EnterStopMode(void) {
   status_t status;
 
-  /* Ensure LPTMR0 is running to wake us after 1000 ms */
-  LPTMR0->CSR |= LPTMR_CSR_TEN_MASK;
+  LP_StartLptmr();
 
   SMC_PreEnterStopModes();
   status = SMC_SetPowerModeStop(SMC, kSMC_PartialStop);
   SMC_PostExitStopModes();
 
-  if (status != kStatus_Success) {
-    for(;;) {} /* Safety loop if stop mode entry fails */
+  /* Restore CPU high-speed clock (120 MHz / 80 MHz) after waking from STOP mode */
+  BOARD_BootClockRUN();
+
+  while (!lptmrFired) {
+    __asm volatile("dsb");
+    __asm volatile("wfi");
+    __asm volatile("isb");
   }
+
+  LPTMR0->CSR = 0U;
+  (void)status;
 }
 #endif
 
@@ -75,10 +78,7 @@ void LP_EnterLowPowerMode(void) {
 }
 
 void LP_Init(void) {
-  /* Initialize SysTick and LPTMR0 timer interrupts */
-  LP_InitTimer();
-
-  /* Safety belt delay */
+  /* safety belt */
   for(int i = 0; i < 5; i++) {
     #if LEDS_CONFIG_HAS_BLUE_LED
       LEDS_Neg(LEDS_BLUE);
