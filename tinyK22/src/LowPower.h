@@ -12,18 +12,23 @@
 #define LP_CLOCK_MODE_PEE_10_MHz    (0)
 
 /* low power modes */
+#define LP_RUN_MODE   0   // This is the normal Run mode: Uses Busy-wait (nop's)
 #define LP_WAIT_MODE  1
 #define LP_STOP_MODE  2
 
+#define LP_WAIT_TIME_MS 1000U                     //3s wait time by default 
+#define LP_WAIT_TIME_US (LP_WAIT_TIME_MS * 1000U)  // Same time in us
+
+
 #if 0
   #define LP_LOW_POWER_MODE   LP_RUN_MODE  /* normal run mode, no low power modes */
-#elif 0
-  #define LP_LOW_POWER_MODE   LP_WAIT_MODE /* wait mode with WFI, interrupt will wake us up */
 #elif 1
+  #define LP_LOW_POWER_MODE   LP_WAIT_MODE /* wait mode with WFI, interrupt will wake us up */
+#elif 0
   #define LP_LOW_POWER_MODE   LP_STOP_MODE /* stop mode, interrupt will wake us up */
 #endif
 
-#define LP_CONFIG_USE_LP_TIMER    		 (0) /* if using LPTMR0 as wake-up source, for WAIT or STOP mode */
+#define LP_CONFIG_USE_LP_TIMER    		 (LP_LOW_POWER_MODE != LP_RUN_MODE) /* if using LPTMR0 as wake-up source, for WAIT or STOP mode */
 
 void LP_EnterLowPowerMode(void);
 

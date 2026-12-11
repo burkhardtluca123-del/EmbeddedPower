@@ -13,9 +13,14 @@
 
 #if LP_LOW_POWER_MODE==LP_WAIT_MODE
 void LP_EnterWaitMode(void) {
+  LPTMR_StartTimer(LPTMR0); /* Start 1000 ms countdown */
+
   __asm volatile("dsb");
   __asm volatile("wfi");
   __asm volatile("isb");
+
+  LPTMR_StopTimer(LPTMR0);
+
 }
 #endif
 
@@ -40,6 +45,8 @@ void LP_EnterLowPowerMode(void) {
 #elif LP_LOW_POWER_MODE==LP_STOP_MODE
   LP_EnterStopMode();
 #endif
+
+
 }
 
 void LP_Init(void) {
