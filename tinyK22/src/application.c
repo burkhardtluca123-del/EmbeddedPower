@@ -11,8 +11,10 @@
 #include "leds.h"
 #include "SelectionSort.h"
 #include "trigger.h"
+#include "LowPower.h"
 
-#define ITERATIONS 7980 // kalibriert: tinyk22 @120 MHz -> ~100 ms
+//#define ITERATIONS 7980 // kalibriert: tinyk22 @120 MHz -> ~100 ms
+#define ITERATIONS 2046 // kalibriert: tinyk22 @80 MHz -> ~100 ms
 
 static void blink(bool isStart) {
   /* measurement is during HIGH trigger signal */
@@ -54,21 +56,26 @@ static void workerJob(void) {
   }
   Trigger_Deassert(); // end of real work
 
-  McuWait_WaitOSms(500);
+  //McuWait_WaitOSms(500);  //What is this? Should this be part of the job???
   //stopMarker();
 }
 #if McuLib_CONFIG_SDK_USE_FREERTOS
   static void blinky(void *pv) {
     for(;;) {
       workerJob();
-      McuWait_WaitOSms(3000); /* to make the worker job a bit more clearly visible in the recording */
+      McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
     }
   }
 #else /* bare metal */
   static void bareMetal(void) {
     for(;;) {
       workerJob();
-      McuWait_WaitOSms(3000); /* to make the worker job a bit more clearly visible in the recording */
+
+#if (LP_LOW_POWER_MODE == LP_RUN_MODE)
+      McuWait_WaitOSms(LP_WAIT_TIME_MS); /* to make the worker job a bit more clearly visible in the recording */
+#else
+      LP_EnterLowPowerMode();
+#endif
     }
   }
 #endif /* McuLib_CONFIG_SDK_USE_FREERTOS */

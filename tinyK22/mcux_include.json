@@ -14,7 +14,7 @@
         "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "MCUX_VENV_PATH": "$env{USERPROFILE}/.mcuxpressotools/.mcux-venv-3.12/bin",
-        "POSTPROCESS_UTILITY": "$env{USERPROFILE}/.mcuxpressotools/mcux-fixelf-14.2.2/mcux-fixelf"
+        "POSTPROCESS_UTILITY": ""
       },
       "cacheVariables": {}
     },
