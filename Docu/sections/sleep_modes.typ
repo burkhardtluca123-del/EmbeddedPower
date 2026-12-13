@@ -215,7 +215,7 @@ Die Messergebnisse aus dem LinkServer GUI (@fig-gui-lp-tinyk22) belegen die Wirk
 #figure(
   image("../img/EXIT_STOP_MODE_TINYK.png", width: 70%),
   placement: auto,
-  caption: [tinyK22: (a) Stromaufnahme, (b) Energie pro Job, jeweils mit Betriebsmodus.],
+  caption: [tinyK22 beim aufwachen aus dem LP_STOP_MODE, zu beginn sieht man die base clock, welche nach ca. 1ms die 80MHz colck hochfährt.],
 ) <fig_exit_stop_tinyk>
 
 #pagebreak()
