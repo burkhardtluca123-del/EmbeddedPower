@@ -131,7 +131,7 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
 ) <fig-gui>
 #pagebreak()
 == LPC804 
-
+Der LP804 ist direkt 
 #figure(
   image("img/LPC804.jpg", width: 70%),
   caption: [Messaufbau für den LPC804]
@@ -150,15 +150,10 @@ Der tinyK22
 // Finden der optimalen parameter
 #include "sections/takt_vdd.typ"
 
-<<<<<<< HEAD
-// Optimierung des Busy-Waits
-#include "sections/busy_wait.typ"
-#pagebreak()
-// ===========================================================================
-=======
 // Optimierung des Busy-Waits mit sleep modes
 #include "sections/sleep_modes.typ"
->>>>>>> 407f357c96c24f0e30c0cbcf9b76b9b48c5a4765
+#pagebreak()
+// ===========================================================================
 
 = Reflexion
 
