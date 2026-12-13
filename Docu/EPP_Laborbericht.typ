@@ -30,7 +30,7 @@
 #set text(
   font: "Liberation Serif",
   size: 11pt,
-  lang: "en",
+  lang: "de",
   region: "CH"
 )
 
@@ -130,20 +130,29 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
   caption: [GUI der Strommessung]
 ) <fig-gui>
 #pagebreak()
-== LPC804 
-Der LP804 ist direkt 
-#figure(
-  image("img/LPC804.jpg", width: 70%),
-  caption: [Messaufbau für den LPC804]
-) <fig-lpc804>
 
-== TinyK22
-Der tinyK22 
-#figure(
-  image("img/tinyK22.jpg", width: 70%),
-  caption: [Messaufbau für den tinyK22]
-) <fig-k22>
+== Die DUT's "Device under Test"
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1em,
 
+  [=== LPC804
+  Der LPC804 ist direkt auf dem MCU-Link Pro integriert. Um den LPC804 messen und programmieren zu können, müssen die Verbindungen wie in nachfolgender Abbildung ersichtlich, erstellt werden. Das Fachbandkabel ist dabei die SWD-Verbindung, der rote Draht die Verbindung von Stromversorgung zur Strommessung und der gelbe Draht die Verbindung von Strommessung zum Stromanschluss des LPC's. Der schwarze Draht wird nicht benötigt, da intern die Masseverbindung bereits gegeben ist. Für die Versorung des LPC's mit 1.8V muss ledeglich der rote Draht auf der linken Seite auf "1.8V" umgesteckt werden. 
+  #figure(
+    image("img/LPC804.jpg", width: 100%),
+    caption: [Messaufbau für den LPC804]
+  ) <fig-lpc804>
+  ],[
+  === tinyK22
+  Der tinyK22 wird über einen seperate USB-Anschluss programmiert. (Im Bild das rote Kabel). 
+  Die Speisung wird über den roten Draht bei 3.3 V abgegriffen und über den Stromsensor und dem gelben Draht an den tinyK22 auf Pin 41 weitergeleitet. Zusätzlich wird Masse auf Pin 40 angeschlossen.
+  *Wichtig:* Damit die Messung korrekt ist, muss sichergestellt sein, dass die Speisung über die Programmierverbindung getrennt ist und der tinyK22 ausschliesslich über den MCU-Link Pro gespiesen wird.
+  #figure(
+    image("img/tinyK22.jpg", width:100%),
+    caption: [Messaufbau für den tinyK22]
+  ) <fig-k22>
+  ],
+)
 #pagebreak()
 // ===========================================================================
 // Abschnitt mit der Taktfrequenz und Speisespannung
@@ -152,7 +161,7 @@ Der tinyK22
 
 // Optimierung des Busy-Waits mit sleep modes
 #include "sections/sleep_modes.typ"
-#pagebreak()
+
 // ===========================================================================
 
 = Reflexion
@@ -165,7 +174,7 @@ Der tinyK22
 
 // List of Figures (Image Table)
 #outline(
-  title: [List of Figures],
+  title: [Abbildungsverzeichnis],
   target: figure.where(kind: image)
 )
 
@@ -173,85 +182,11 @@ Der tinyK22
 
 // List of Tables
 #outline(
-  title: [List of Tables],
+  title: [Tabellenverzeichnis],
   target: figure.where(kind: table)
 )
 
 #pagebreak()
 
 // Bibliography / Citations
-= Bibliography
 #bibliography("refrences.bib", style: "ieee")
-
-#pagebreak()
-
-// Appendix & Declaration
-= Appendix
-Additional experimental raw data, code snippets (`CylinderPosePacket.cs`, `detect_cylindrical_grid.py`), and camera calibration parameters.
-
-#v(2em)
-
-= Declaration on Oath
-
-I hereby declare under oath that I have written this thesis independently and without unauthorized assistance, and that I have used no other sources or aids than those indicated.
-
-#v(4cm)
-
-#grid(
-  columns: (1fr, 1fr),
-  align: (left, left),
-  [Lucerne, #datetime.today().display("[day].[month].[year]")\ #line(length: 80%, stroke: 0.5pt)\ Place & Date],
-  [#line(length: 80%, stroke: 0.5pt)\ Signature]
-)
-
-#pagebreak()
-
-// =============================================================================
-// TYPST USAGE GUIDE & FORMATTING EXAMPLES (Remove before final submission)
-// =============================================================================
-= Typst Usage
-#block(fill: rgb("#f0f7ff"), stroke: 1pt + rgb("#0066cc"), inset: 12pt, radius: 4pt)[
-  #text(12pt, weight: "bold", fill: rgb("#0066cc"))[Typst Formatting & Syntax Guide]
-  
-  This section demonstrates how to format headings, citations, math formulas, figures, and tables in Typst for your thesis.
-]
-
-== Headings & Structure
-Use `=` for Level 1 headings, `==` for Level 2, `===` for Level 3.
-
-```typst
-= Heading 1
-== Heading 2
-=== Heading 3
-```
-
-== Figures & Image Tables
-Embed figures and reference them dynamically using `@fig-label`:
-
-```typst
-#figure(
-  image("path/to/image.png", width: 80%),
-  caption: [Cylindrical grid detection with fitted ellipses and generator lines.]
-) <fig-cylgrid>
-
-As shown in @fig-cylgrid, horizontal ellipses are fitted in green...
-```
-
-== Mathematical Equations
-In-line math uses `$x^2 + y^2 = r^2$`, and block math uses centered dollar signs:
-
-$
-P(x, y) = b_1 + b_2 x + b_3 y + b_4 x^2
-$
-
-== Code Blocks
-Use triple backticks with syntax highlighting:
-
-```python
-import cv2
-import numpy as np
-
-def detect_grid(frame):
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    return gray
-```

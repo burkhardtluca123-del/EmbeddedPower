@@ -25,7 +25,11 @@
 
 == Ziel und Vorgehen
 
-Untersucht wird, wie Taktfrequenz und Speisespannung die Energie pro Rechenaufgabe beeinflussen ($P = C V^2 f + V I_"leak"$).
+Untersucht wird, wie Taktfrequenz und Speisespannung die Energie pro Rechenaufgabe beeinflussen.
+Die Leistungsaufnahme eines Mikocontrollers kann mit folgender Gleichung beschrieben werden:
+$
+P = C V^2 f + V I_"leak"
+$
 
 Als Last dient ein Selection Sort über 15 Elemente mit fester Iterationszahl (LPC804: 258, tinyK22: 7980), kalibriert auf rund 100~ms beim höchsten Takt. Ein GPIO-Trigger umschliesst ausschliesslich die Rechenarbeit; die anschliessende Pause (Busy-Wait) wird separat mit invertiertem Trigger erfasst. Gemessen wird mit dem MCU-Link Pro (LinkServer, 50~kS/s). Dauer, Strom und Energie werden pro Trigger-Fenster aus den Rohdaten bestimmt, mit der gemessenen Spannung $U$ gilt $E_"Job" = U dot I dot t_"Job"$. Die Streuung zwischen den Fenstern ist klein, daher wird jede Konfiguration einmal gemessen.
 
