@@ -140,8 +140,8 @@ Test for GitPushPUSHTEST
 // Finden der optimalen parameter
 #include "sections/takt_vdd.typ"
 
-// Optimierung des Busy-Waits
-#include "sections/busy_wait.typ"
+// Optimierung des Busy-Waits mit sleep modes
+#include "sections/sleep_modes.typ"
 
 
 
