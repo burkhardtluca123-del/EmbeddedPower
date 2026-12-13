@@ -117,9 +117,7 @@
 = Versuchsaufbau und Messmethode
 
 == Messgerät
-Als Messgerät dient der MCU-Link Pro. Der MCU-Link Pro vereint gleich 3 Geräte: Eine Debugg-Probe, ein Strommessgerät und ein LPC804 Mikocontroller zur Peripherieemulation. 
-
-Für beide zu testende Geräte wird jeweills 
+Als Messgerät dient der MCU-Link Pro. Der MCU-Link Pro vereint gleich 3 Geräte: Eine Debugg-Probe, ein Strommessgerät und ein LPC804 Mikocontroller zur Peripherieemulation. @mcuLinkPro
 
 Der Messbereich für die integrierte Strommessung kann zwischen 200nA bis 50mA oder 10uA bis 350 mA umgeschalten werden. 
 Da beide Testgeräte einen tiefen Stromverbrauch haben, reicht der Bereich bis 50mA aus. 
@@ -133,9 +131,18 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
 ) <fig-gui>
 #pagebreak()
 == LPC804 
-Der MCU-Limk Pro besitzt ebenfalls ein kleiner 
+
+#figure(
+  image("img/LPC804.jpg", width: 70%),
+  caption: [Messaufbau für den LPC804]
+) <fig-lpc804>
+
 == TinyK22
 Der tinyK22 
+#figure(
+  image("img/tinyK22.jpg", width: 70%),
+  caption: [Messaufbau für den tinyK22]
+) <fig-k22>
 
 #pagebreak()
 // ===========================================================================
