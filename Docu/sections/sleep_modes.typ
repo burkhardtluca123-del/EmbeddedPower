@@ -142,6 +142,7 @@ Zur präzisen Zeitsteuerung der Pausendauer ($t_"Pause" = 1.0$ s) dient der inte
 static volatile bool lptmrFired = false;
 
 void LPTMR0_IRQHandler(void) {
+  __asm volatile("dsb");
   LPTMR0->CSR |= LPTMR_CSR_TCF_MASK; /* Compare-Flag quittieren */
   lptmrFired = true;
 }
@@ -155,7 +156,7 @@ void LP_EnterStopMode(void) {
   status = SMC_SetPowerModeStop(SMC, kSMC_PartialStop);
   SMC_PostExitStopModes();
 
-  /* Nach dem Aufwachen aus dem STOP-Modus den 120-MHz-Systemtakt wiederherstellen */
+  /* Nach dem Aufwachen aus dem STOP-Modus den 80-MHz-Systemtakt wiederherstellen */
   BOARD_BootClockRUN();
 
   while (!lptmrFired) {
@@ -174,7 +175,7 @@ Ein kritischer Aspekt beim Austritt aus dem `STOP`-Modus ist das Re-Initialisier
 
 === Messergebnisse und vergleichende Analyse
 
-Die Strommessungen am tinyK22 wurden mit dem MCU-Link Pro bei einer Versorgungsspannung von $U = 3.30$ V und einer Pausendauer von $t_"Pause" = 1.0$ s durchgeführt. Der Arbeitsjob (`workerJob()`) beansprucht bei 120~MHz Taktfrequenz $t_"Job" approx 100$ ms. In @tab-lp-tinyk22 sind die gemessenen Pausenströme, die resultierende mittlere Stromaufnahme $I_"avg"$ sowie die prozentuale Energieeinsparung zusammengefasst.
+Die Strommessungen am tinyK22 wurden mit dem MCU-Link Pro bei einer Versorgungsspannung von $U = 3.30$ V und einer Pausendauer von $t_"Pause" = 1.0$ s durchgeführt. Der Arbeitsjob (`workerJob()`) beansprucht bei 80~MHz Taktfrequenz $t_"Job" approx 100$ ms. In @tab-lp-tinyk22 sind die gemessenen Pausenströme, die resultierende mittlere Stromaufnahme $I_"avg"$ sowie die prozentuale Energieeinsparung zusammengefasst.
 
 #figure(
   tbl(
@@ -185,7 +186,7 @@ Die Strommessungen am tinyK22 wurden mit dem MCU-Link Pro bei einer Versorgungss
     [Wait (ARM WFI)],        [3.30], [1.0], [11.00 mA], [12.09], [36.30], [–52.2 %],
     [Stop (Partial Stop)],   [3.30], [1.0], [440 µA],   [2.49],  [1.45],  [–98.1 %],
   ),
-  caption: [tinyK22 (MK22): Gemessene Stromaufnahme und Leistung in der Pausenphase sowie Mittelwert über die gesamte Periode ($U = 3.30~V$, $t_"Job" approx 100~"ms"$).],
+  caption: [tinyK22 (MK22): Gemessene Stromaufnahme und Leistung in der Pausenphase sowie Mittelwert über die gesamte Periode ($U = 3.30V$, $t_"Job" approx 100"ms"$).],
 ) <tab-lp-tinyk22>
 
 Die Messergebnisse aus dem LinkServer GUI (@fig-gui-lp-tinyk22) belegen die Wirksamkeit der gestuften Energiesparmodi auf dem Kinetis MK22:
@@ -204,8 +205,17 @@ Die Messergebnisse aus dem LinkServer GUI (@fig-gui-lp-tinyk22) belegen die Wirk
   caption: [LinkServer-GUI, tinyK22 bei 3.3~V: (a) Busy-Wait mit durchgehend hoher Stromaufnahme, (b) Wait-Modus per WFI, (c) Partial-Stop-Modus mit minimalem Pausenstrom.],
 ) <fig-gui-lp-tinyk22>
 
-- *Busy-Wait (`LP_RUN_MODE`):* In der aktiven Warteschleife verbleibt die gesamte MCU bei vollem 120-MHz-Takt. Die Stromaufnahme verharrt kontinuierlich auf **23.00~mA** ($P_"Pause" = 75.90$ mW), da die CPU-Pipeline ununterbrochen NOP-Operationen ausführt.
+- *Busy-Wait (`LP_RUN_MODE`):* In der aktiven Warteschleife verbleibt die gesamte MCU bei vollem 80-MHz-Takt. Die Stromaufnahme verharrt kontinuierlich auf **23.00~mA** ($P_"Pause" = 75.90$ mW), da die CPU-Pipeline ununterbrochen NOP-Operationen ausführt.
 - *Wait-Modus (`LP_WAIT_MODE`):* Durch Ausführung des ARM-Befehls `WFI` wird der Takt zum Cortex-M4-Kern abgeschaltet. Der Pausenstrom sinkt auf **11.00~mA (–52.2 %)**. Da Peripherie und Oszillatoren weiterlaufen, verbleibt der Ruhestrom höher als beim LPC804.
 - *Stop-Modus (`LP_STOP_MODE`):* Im Partial-Stop-Modus werden auch Taktbäume und PLL deaktiviert. Der Pausenstrom fällt auf **440~µA (0.44~mA)** (–98.1 % Reduktion).
-- *Aufwachdauer aus dem Stop-Modus:* Die Detailmessung des Austritts aus dem STOP-Modus (`EXIT_STOP_MODE_TINYK.png`) zeigt eine kurze Übergangsphase von **ca. 1~ms** ($t_"Wakeup" approx 1.0$ ms bei ~5–7~mA), in der der Oszillator anschwingt und der Systemtakt hochgefahren wird, bevor der Prozessor die volle Arbeitsstromstärke (~20~mA) erreicht.
+- *Aufwachdauer aus dem Stop-Modus:* Die Detailmessung des Austritts aus dem STOP-Modus (@fig_exit_stop_tinyk) zeigt eine kurze Übergangsphase von **ca. 1~ms** ($t_"Wakeup" approx 1.0$ ms bei ~5–7~mA), in der der Oszillator anschwingt und der Systemtakt hochgefahren wird, bevor der Prozessor die volle Arbeitsstromstärke (~20~mA) erreicht.
 - *Gesamteffizienz ($I_"avg"$):* Zusammen mit dem 100-ms-Arbeitsjob reduziert sich die mittlere Stromaufnahme von **23.00~mA auf 2.49~mA** im Stop-Modus (Energieeinsparung von **89.2 %**).
+
+
+#figure(
+  image("../img/EXIT_STOP_MODE_TINYK.png", width: 70%),
+  placement: auto,
+  caption: [tinyK22: (a) Stromaufnahme, (b) Energie pro Job, jeweils mit Betriebsmodus.],
+) <fig_exit_stop_tinyk>
+
+#pagebreak()
