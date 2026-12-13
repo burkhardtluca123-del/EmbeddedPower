@@ -150,10 +150,15 @@ Der tinyK22
 // Finden der optimalen parameter
 #include "sections/takt_vdd.typ"
 
+<<<<<<< HEAD
 // Optimierung des Busy-Waits
 #include "sections/busy_wait.typ"
 #pagebreak()
 // ===========================================================================
+=======
+// Optimierung des Busy-Waits mit sleep modes
+#include "sections/sleep_modes.typ"
+>>>>>>> 407f357c96c24f0e30c0cbcf9b76b9b48c5a4765
 
 = Reflexion
 

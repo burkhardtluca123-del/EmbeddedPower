@@ -15,6 +15,8 @@ static volatile bool lptmrFired = false;
 
 /* Interrupt Service Routine for Low-Power Timer 0 */
 void LPTMR0_IRQHandler(void) {
+  __asm volatile("dsb");
+  
   LPTMR0->CSR |= LPTMR_CSR_TCF_MASK; /* Clear compare flag */
   lptmrFired = true;
 }
@@ -53,7 +55,7 @@ void LP_EnterStopMode(void) {
   status = SMC_SetPowerModeStop(SMC, kSMC_PartialStop);
   SMC_PostExitStopModes();
 
-  /* Restore CPU high-speed clock (120 MHz / 80 MHz) after waking from STOP mode */
+  /* Restore CPU high-speed clock ( 80 MHz) after waking from STOP mode */
   BOARD_BootClockRUN();
 
   while (!lptmrFired) {
