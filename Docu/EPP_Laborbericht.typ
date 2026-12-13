@@ -117,14 +117,15 @@
 = Versuchsaufbau und Messmethode
 
 == Messgerät
-Als Messgerät dient der MCU-Link Pro. Der MCU-Link Pro vereint gleich 3 Geräte: Eine Debugg-Probe, ein Strommessgerät und ein LPC804 Mikocontroller zur Peripherieemulation. @mcuLinkPro
+Als Messgerät dient der MCU-Link Pro. Der MCU-Link Pro vereint gleich 3 Geräte: Eine Debugg-Probe, ein Strommessgerät und ein LPC804 Mikocontroller zur Peripherieemulation. 
 
 Der Messbereich für die integrierte Strommessung kann zwischen 200nA bis 50mA oder 10uA bis 350 mA umgeschalten werden. 
 Da beide Testgeräte einen tiefen Stromverbrauch haben, reicht der Bereich bis 50mA aus. 
-Die Auflösung ist 200nA im Messbereich von 200nA bis 400nA, danach 5uA im Messbereich bis 50mA mit einer Genauigkeit von 1%.
+Die Auflösung ist 200nA im Messbereich von 200nA bis 400nA, danach 5uA im Messbereich bis 50mA mit einer Genauigkeit von 1%.@mcuLinkPro
 
-Ist der MCU-Link Pro mit dem Host-PC verbunden kann mit dem Befehl `Linkserver mesure gui` die Strommessung im GUI-Betrieb gestartet werden.
-Beim Start wird die Konfigurationsseite wie folgt angezeigt: 
+Ist der MCU-Link Pro mit dem Host-PC verbunden kann mit dem Befehl `Linkserver mesure gui` die Strommessung im GUI-Betrieb gestartet werden. @vorlesungsfolien
+
+Beim Start wird die Konfigurationsseite wie folgt angezeigt: 	
 #figure(
   image("img/GUI.png", width: 70%),
   caption: [GUI der Strommessung]
@@ -137,7 +138,8 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
   gutter: 1em,
 
   [=== LPC804
-  Der LPC804 ist direkt auf dem MCU-Link Pro integriert. Um den LPC804 messen und programmieren zu können, müssen die Verbindungen wie in nachfolgender Abbildung ersichtlich, erstellt werden. Das Fachbandkabel ist dabei die SWD-Verbindung, der rote Draht die Verbindung von Stromversorgung zur Strommessung und der gelbe Draht die Verbindung von Strommessung zum Stromanschluss des LPC's. Der schwarze Draht wird nicht benötigt, da intern die Masseverbindung bereits gegeben ist. Für die Versorung des LPC's mit 1.8V muss ledeglich der rote Draht auf der linken Seite auf "1.8V" umgesteckt werden. 
+  Der LPC804 ist direkt auf dem MCU-Link Pro integriert. Um den LPC804 messen und programmieren zu können, müssen die Verbindungen wie in nachfolgender Abbildung ersichtlich, erstellt werden. Das Fachbandkabel ist dabei die SWD-Verbindung, der rote Draht die Verbindung von Stromversorgung zur Strommessung und der gelbe Draht die Verbindung von Strommessung zum Stromanschluss des LPC's. Der schwarze Draht wird nicht benötigt, da intern die Masseverbindung bereits gegeben ist. Für die Versorung des LPC's mit 1.8V muss ledeglich der rote Draht auf der linken Seite auf "1.8V" umgesteckt werden.
+  @LPC804ds@vorlesungsfolien
   #figure(
     image("img/LPC804.jpg", width: 100%),
     caption: [Messaufbau für den LPC804]
@@ -146,7 +148,7 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
   === tinyK22
   Der tinyK22 wird über einen seperate USB-Anschluss programmiert. (Im Bild das rote Kabel). 
   Die Speisung wird über den roten Draht bei 3.3 V abgegriffen und über den Stromsensor und dem gelben Draht an den tinyK22 auf Pin 41 weitergeleitet. Zusätzlich wird Masse auf Pin 40 angeschlossen.
-  *Wichtig:* Damit die Messung korrekt ist, muss sichergestellt sein, dass die Speisung über die Programmierverbindung getrennt ist und der tinyK22 ausschliesslich über den MCU-Link Pro gespiesen wird.
+  *Wichtig:* Damit die Messung korrekt ist, muss sichergestellt sein, dass die Speisung über die Programmierverbindung getrennt ist und der tinyK22 ausschliesslich über den MCU-Link Pro gespiesen wird.@K22ds
   #figure(
     image("img/tinyK22.jpg", width:100%),
     caption: [Messaufbau für den tinyK22]
@@ -165,7 +167,16 @@ Beim Start wird die Konfigurationsseite wie folgt angezeigt:
 // ===========================================================================
 
 = Reflexion
+Die Untersuchungen zeigen, dass eine tiefere Taktfrequenz zwar die Stromaufnahme reduziert, jedoch nicht automatisch zu einem geringeren Energieverbrauch führt. Durch die längere Rechenzeit steigt die benötigte Energie pro Job. Beim LPC804 liegt das Optimum bei 15 MHz mit 0.60 mJ, beim tinyK22 bei 80 MHz mit 10.06 mJ. Beim Vergleich der gesamten Periode ist es etwas anders: Mit Busy-Wait sind die tiefsten Taktraten am effizientesten, da die anschliessende Wartezeit den Energieverbrauch dominiert. ( Dieses Ergebnis gilt allerdings nur für die untersuchte Anwendung mit den langen Busy-Wait-Phasen. Bei reinen Rechenaufgaben ist dagegen ein hoher, effizienter Takt vorteilhafter.)
 
+Beim Vergleich der Speisespannung zwischen 1.8V und 3.3V auf dem LPC804 konnte eine Reduktion auf 46% bei 15 MHz und 37% bei 1.5 MHz erreicht werden und dies bei gleichbleibender Rechenzeit.
+Gemäss der Formel für die dynamische Leistungsaufnahme geht die Speisespannung quadratisch in den Verbrauch ein. Bei gleichbleibender Taktfrequenz ergibt sich daraus theoretisch eine Reduktion der dynamischen Leistung um 71.1 %. Durch statische Verbraucher wie Leckströme wird dieser Wert nicht erreicht.
+
+Die Untersuchungen der Sleep-Modi bestätigen, dass das grösste Einsparpotenzial während der Wartezeiten liegt. Beim LPC804 konnte der Strom während dem Warten durch den Power-Down-Modus von 1.80 mA auf 220 µA reduziert werden. Beim tinyK22 sank dieser durch den Partial-Stop-Modus von 23.00 mA auf 440 µA. Dies entspricht einer Reduktion von 87.8 % beziehungsweise 98.1 %. Über die gesamte Periode konnte die mittlere Stromaufnahme damit um 77.4 % beim LPC804 und 89.2 % beim tinyK22 reduziert werden.
+
+Es muss jedoch auch das Aufwachen berücksichtigt werden. Beim tinyK22 wurde eine Aufwachphase von ungefähr 1 ms gemessen, während der die Takterzeugung wieder hochgefahren wird. Bei kürzeren Pausen könnte dieser zusätzliche Aufwand einen grösseren Einfluss auf die Energieeinsparung haben.
+
+Insgesamt zeigen die Untersuchungen, dass für einen minimalen Energieverbrauch nicht nur die Taktfrequenz, sondern das gesamte Betriebsverhalten berücksichtigt werden muss. Die grössten Einsparungen wurden durch die Eliminierung der aktiven Wartezeiten in kombination mit möglich schneller Berrechnung erreicht. 
 #pagebreak()
 
 // =============================================================================

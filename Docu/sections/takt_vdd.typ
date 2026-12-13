@@ -31,7 +31,7 @@ $
 P = C V^2 f + V I_"leak"
 $
 
-Als Last dient ein Selection Sort über 15 Elemente mit fester Iterationszahl (LPC804: 258, tinyK22: 7980), kalibriert auf rund 100~ms beim höchsten Takt. Ein GPIO-Trigger umschliesst ausschliesslich die Rechenarbeit; die anschliessende Pause (Busy-Wait) wird separat mit invertiertem Trigger erfasst. Gemessen wird mit dem MCU-Link Pro (LinkServer, 50~kS/s). Dauer, Strom und Energie werden pro Trigger-Fenster aus den Rohdaten bestimmt, mit der gemessenen Spannung $U$ gilt $E_"Job" = U dot I dot t_"Job"$. Die Streuung zwischen den Fenstern ist klein, daher wird jede Konfiguration einmal gemessen.
+Als Last dient ein Selection Sort über 15 Elemente mit fester Iterationszahl (LPC804: 258, tinyK22: 7980), kalibriert auf rund 100~ms beim höchsten Takt. Ein GPIO-Trigger umschliesst ausschliesslich die Rechenarbeit; die anschliessende Pause (Busy-Wait) wird separat mit invertiertem Trigger erfasst. Gemessen wird mit dem MCU-Link Pro (LinkServer, 50~kS/s). Dauer, Strom und Energie werden pro Trigger-Fenster aus den Rohdaten bestimmt, mit der gemessenen Spannung $U$ gilt $E_"Job" = U dot I dot t_"Job"$. Die Streuung zwischen den Fenstern ist klein, daher wird jede Konfiguration einmal gemessen.	@vorlesungsfolien
 
 == LPC804
 
@@ -153,3 +153,4 @@ Beide MCUs zeigen dasselbe Muster: Pro Job ist der höchste effiziente Takt opti
 
 - Der LPC804 wird durch ein festes `-O0` in `CMakeLists.txt` unoptimiert gebaut, der tinyK22 mit `-Os`. Absolute Werte sind daher nur innerhalb einer MCU vergleichbar, eine Anpassung des Optimierungslevels wurde nicht vorgenommen.
 - Die Busy-Wait-Delays beim LPC804 sind nicht kalibriert (Pause 5.9~s statt 3.5~s). Für die Periodenwerte wurde die gemessene Dauer verwendet.
+#pagebreak()
