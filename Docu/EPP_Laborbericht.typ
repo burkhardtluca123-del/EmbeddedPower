@@ -81,11 +81,6 @@
   
   #v(0.5em)
   #text(16pt, style: "italic", fill: luma(80))[Low-Power-Optimierungen auf LPC804 und tinyK22]
-  
-  #v(1.5em)
-  #rect(width: 60%, stroke: 0.5pt + luma(150), inset: 8pt, radius: 2pt)[
-    #text(12pt, weight: "bold")[Arbeitstyp: Semesterleistung]
-  ]
 ]
 
 #v(4cm)
@@ -98,25 +93,11 @@
     [*Supervisor:*], [Prof. Erich Styger],
     [*Authors:*], [Christoph Messerli, Luca Burkhardt, Noah Listemann],
     [*Institution:*], [HSLU Hochschule Luzern],
-    [*Submission Date:*], [18/12/2026]
+    [*Submission Date:*], [13/12/2026]
   )
 ]
 
 #pagebreak()
-
-// =============================================================================
-// 2. ABSTRACT
-// =============================================================================
-
-= Abstract
-AWASDAWDdawdawd
-
-
-#v(1em)
-*Keywords:* Cylindrical Grid Detection, 6DoF Pose Estimation, OpenCV, Perspective Distortion, Adaptive Least Squares Matching.
-
-#pagebreak()
-
 // =============================================================================
 // 3. TABLE OF CONTENTS
 // =============================================================================
@@ -134,40 +115,46 @@ AWASDAWDdawdawd
 // =============================================================================
 
 = Versuchsaufbau und Messmethode
-Test for GitPushPUSHTEST
 
+== Messgerät
+Als Messgerät dient der MCU-Link Pro. Der MCU-Link Pro vereint gleich 3 Geräte: Eine Debugg-Probe, ein Strommessgerät und ein LPC804 Mikocontroller zur Peripherieemulation. 
+
+Für beide zu testende Geräte wird jeweills 
+
+Der Messbereich für die integrierte Strommessung kann zwischen 200nA bis 50mA oder 10uA bis 350 mA umgeschalten werden. 
+Da beide Testgeräte einen tiefen Stromverbrauch haben, reicht der Bereich bis 50mA aus. 
+Die Auflösung ist 200nA im Messbereich von 200nA bis 400nA, danach 5uA im Messbereich bis 50mA mit einer Genauigkeit von 1%.
+
+Ist der MCU-Link Pro mit dem Host-PC verbunden kann mit dem Befehl `Linkserver mesure gui` die Strommessung im GUI-Betrieb gestartet werden.
+Beim Start wird die Konfigurationsseite wie folgt angezeigt: 
+#figure(
+  image("img/GUI.png", width: 70%),
+  caption: [GUI der Strommessung]
+) <fig-gui>
+#pagebreak()
+== LPC804 
+Der MCU-Limk Pro besitzt ebenfalls ein kleiner 
+== TinyK22
+Der tinyK22 
+
+#pagebreak()
+// ===========================================================================
 // Abschnitt mit der Taktfrequenz und Speisespannung
 // Finden der optimalen parameter
 #include "sections/takt_vdd.typ"
 
 // Optimierung des Busy-Waits
 #include "sections/busy_wait.typ"
+#pagebreak()
+// ===========================================================================
 
-
-
-= Summary / Final Word
-Concluding summary of project achievements and final performance benchmarks.
+= Reflexion
 
 #pagebreak()
 
 // =============================================================================
 // BACK MATTER: GLOSSARY, LISTS & BIBLIOGRAPHY
 // =============================================================================
-
-= Glossary
-#table(
-  columns: (1fr, 3fr),
-  align: (left, left),
-  stroke: 0.5pt + luma(200),
-  fill: (x, y) => if y == 0 { luma(240) } else { none },
-  [*Term*], [*Description*],
-  [PnP], [XXX],
-  [ALSM], [XXX],
-  [ROI], [XXX],
-  [HSLU], [XXX]
-)
-
-#v(2em)
 
 // List of Figures (Image Table)
 #outline(
@@ -187,16 +174,7 @@ Concluding summary of project achievements and final performance benchmarks.
 
 // Bibliography / Citations
 = Bibliography
-
-#block(inset: 10pt, fill: luma(245), radius: 4pt)[
-  #text(9pt, style: "italic")[
-    *Note:* To link a `.bib` file in Typst, place `references.bib` in the same folder and use `#bibliography("references.bib", style: "ieee")`. Below is an example reference list.
-  ]
-]
-
-+ Berveglieri, A., & Tommaselli, A. M. G. (2018). Reconstruction of Cylindrical Surfaces Using Digital Image Correlation. *Sensors*, 18(12), 4183.
-+ Li, X., Shi, Z., Guo, D., & He, S. (2013). Reconstruct Algorithm of 2D Barcode for Reading the QR Code on Cylindrical Surface. *Xiamen University*.
-+ Zappar Ltd. (2020). *ZapBox: 6DoF Mixed Reality Kit Architecture and Passive Controller Tracking*.
+#bibliography("refrences.bib", style: "ieee")
 
 #pagebreak()
 
@@ -224,7 +202,7 @@ I hereby declare under oath that I have written this thesis independently and wi
 // =============================================================================
 // TYPST USAGE GUIDE & FORMATTING EXAMPLES (Remove before final submission)
 // =============================================================================
-
+= Typst Usage
 #block(fill: rgb("#f0f7ff"), stroke: 1pt + rgb("#0066cc"), inset: 12pt, radius: 4pt)[
   #text(12pt, weight: "bold", fill: rgb("#0066cc"))[Typst Formatting & Syntax Guide]
   
